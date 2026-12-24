@@ -601,3 +601,7 @@
 *.jpg filter=lfs diff=lfs merge=binary -text
 *.png filter=lfs diff=lfs merge=binary -text
 
+# Preview images must be regular blobs so GitHub Pages serves real binaries
+# (GitHub Pages does not resolve Git LFS pointer files). Last match wins.
+res/* -filter -diff -merge -text
+
